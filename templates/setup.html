@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="auth-card">
+    <h2>Первичная настройка</h2>
+    <p>Создайте мастер-пароль для шифрованного хранилища.</p>
+    <form method="post" class="form-grid">
+        <label for="password">Новый мастер-пароль</label>
+        <input id="password" name="password" type="password" required autofocus>
+
+        <label for="confirm">Подтверждение</label>
+        <input id="confirm" name="confirm" type="password" required>
+
+        <button class="btn" type="submit">Сохранить</button>
+    </form>
+</main>
+{% endblock %}

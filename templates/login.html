@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="auth-card">
+    <h2>Вход</h2>
+    <p>Введите мастер-пароль для доступа к хранилищу.</p>
+    <form method="post" class="form-grid">
+        <label for="password">Мастер-пароль</label>
+        <input id="password" name="password" type="password" required autofocus>
+        <button class="btn" type="submit">Войти</button>
+    </form>
+</main>
+{% endblock %}

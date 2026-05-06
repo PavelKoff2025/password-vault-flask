@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="grid">
+    <section class="card">
+        <h2>Добавить или обновить</h2>
+        <form method="post" class="form-grid">
+            <input type="hidden" name="action" value="add">
+
+            <label for="title">Название</label>
+            <input id="title" name="title" type="text" placeholder="Google" required>
+
+            <label for="login">Логин</label>
+            <input id="login" name="login" type="text" placeholder="user@example.com" required>
+
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="text" required>
+
+            <button class="btn" type="submit">Сохранить</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Генератор</h2>
+        <form method="post" class="form-grid inline">
+            <input type="hidden" name="action" value="generate">
+            <label for="length">Длина</label>
+            <input id="length" name="length" type="number" min="8" value="16" required>
+            <button class="btn" type="submit">Сгенерировать</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Получить пароль</h2>
+        <form method="get" action="{{ url_for('index') }}" class="form-grid inline">
+            <label for="search-title">Название</label>
+            <input id="search-title" name="title" type="text" placeholder="Google" required>
+            <button class="btn" type="submit">Показать</button>
+        </form>
+
+        {% if selected_entry %}
+            <div class="result">
+                <p><strong>Название:</strong> {{ selected_entry.title }}</p>
+                <p><strong>Логин:</strong> {{ selected_entry.login }}</p>
+                <p><strong>Пароль:</strong> <code>{{ selected_entry.password }}</code></p>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Удалить запись</h2>
+        <form method="post" class="form-grid inline">
+            <input type="hidden" name="action" value="delete">
+            <label for="delete-title">Название</label>
+            <input id="delete-title" name="title" type="text" placeholder="Google" required>
+            <button class="btn btn-danger" type="submit">Удалить</button>
+        </form>
+    </section>
+
+    <section class="card span-2">
+        <h2>Сохраненные записи</h2>
+        {% if entries %}
+            <table>
+                <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Логин</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for entry in entries %}
+                    <tr>
+                        <td>{{ entry.title }}</td>
+                        <td>{{ entry.login }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Записей пока нет.</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
